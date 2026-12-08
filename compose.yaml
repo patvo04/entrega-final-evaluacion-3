@@ -1,0 +1,139 @@
+name: eme-demo
+
+x-backend: &backend
+  image: eme-demo-backend:local
+  build:
+    context: .
+    target: backend
+  init: true
+  environment:
+    EME_CA_FILE: /runtime/tls-cert.pem
+    EME_DATA_DIR: /data
+    VAULT_ADDR: https://vault:8200
+    AUTH_SERVICE_URL: https://auth:8001
+    CLIENTS_SERVICE_URL: https://clients:9002
+    INVENTORY_URL: https://inventory:9001
+    CLIENTS_URL: https://clients:9002
+    ORDERS_URL: https://orders:9003
+    PAYMENTS_URL: https://payments:9004
+    GRAPHQL_URL: https://graphql:8002
+    CORS_ORIGINS: http://localhost:8081,http://127.0.0.1:8081
+  volumes:
+    - runtime:/runtime:ro
+  depends_on:
+    persistence:
+      condition: service_completed_successfully
+    vault:
+      condition: service_healthy
+  healthcheck: &healthcheck
+    test: ["CMD", "false"]
+    interval: 3s
+    timeout: 3s
+    retries: 20
+
+x-storage: &storage
+  - runtime:/runtime:ro
+  - data:/data
+
+services:
+  persistence:
+    <<: *backend
+    command: ["prepare"]
+    depends_on: {}
+    healthcheck:
+      disable: true
+    volumes:
+      - runtime:/runtime
+      - data:/data
+
+  vault:
+    <<: *backend
+    image: eme-demo-vault:local
+    build:
+      context: .
+      target: vault
+    command: ["vault"]
+    healthcheck:
+      <<: *healthcheck
+      test: ["CMD", "python", "compose_runtime.py", "health", "8200"]
+    depends_on:
+      persistence:
+        condition: service_completed_successfully
+    volumes:
+      - runtime:/runtime
+
+  auth:
+    <<: *backend
+    command: ["auth_service"]
+    healthcheck:
+      <<: *healthcheck
+      test: ["CMD", "python", "compose_runtime.py", "health", "8001"]
+    volumes: *storage
+
+  inventory:
+    <<: *backend
+    command: ["inventory_service"]
+    healthcheck:
+      <<: *healthcheck
+      test: ["CMD", "python", "compose_runtime.py", "health", "9001"]
+    volumes: *storage
+
+  clients:
+    <<: *backend
+    command: ["clients_service"]
+    healthcheck:
+      <<: *healthcheck
+      test: ["CMD", "python", "compose_runtime.py", "health", "9002"]
+    volumes: *storage
+
+  orders:
+    <<: *backend
+    command: ["orders_service"]
+    healthcheck:
+      <<: *healthcheck
+      test: ["CMD", "python", "compose_runtime.py", "health", "9003"]
+    volumes: *storage
+
+  payments:
+    <<: *backend
+    command: ["payments_service"]
+    healthcheck:
+      <<: *healthcheck
+      test: ["CMD", "python", "compose_runtime.py", "health", "9004"]
+    volumes: *storage
+
+  graphql:
+    <<: *backend
+    command: ["graphql_gateway"]
+    healthcheck:
+      <<: *healthcheck
+      test: ["CMD", "python", "compose_runtime.py", "health", "8002"]
+
+  gateway:
+    <<: *backend
+    command: ["gateway"]
+    healthcheck:
+      <<: *healthcheck
+      test: ["CMD", "python", "compose_runtime.py", "health", "8080"]
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      auth: {condition: service_healthy}
+      inventory: {condition: service_healthy}
+      clients: {condition: service_healthy}
+      orders: {condition: service_healthy}
+      payments: {condition: service_healthy}
+      graphql: {condition: service_healthy}
+
+  frontend:
+    build:
+      context: .
+      target: frontend
+    depends_on:
+      gateway: {condition: service_healthy}
+    ports:
+      - "127.0.0.1:8081:80"
+
+volumes:
+  runtime:
+  data:

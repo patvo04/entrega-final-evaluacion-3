@@ -1,0 +1,29 @@
+@startuml
+title Reembolso completo idempotente
+actor Cliente
+participant "Tienda" as UI
+participant "API Gateway" as GW
+participant Auth
+participant Vault
+participant Payments
+participant Orders
+database "SQLite Payments" as DB
+Cliente -> UI : Solicita reembolso de prueba
+UI -> GW : POST /api/v1/payments/{id}/refund
+GW -> Auth : Verificar sesión
+Auth -> Vault : Leer secretos autorizados
+Auth --> GW : Identidad verificada
+GW -> Payments : ID de pedido e identidad verificada
+Payments -> Orders : Leer pedido / validar propietario
+alt Pedido pagado y pago confirmado
+  Payments -> DB : Inserción única por pedido y pago
+  Payments -> Orders : Marcar reembolsado si falta confirmación
+  Payments -> DB : Confirmar efecto
+  Payments --> GW : Recibo original en todos los reintentos
+  GW --> UI : 200 + recibo
+  UI -> GW : Consultar panel GraphQL
+else Pedido ajeno o sin pago confirmado
+  Payments --> GW : 403 o 409
+  GW --> UI : Rechazo
+end
+@enduml

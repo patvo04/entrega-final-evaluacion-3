@@ -1,0 +1,33 @@
+type ClientDashboardType {
+  fullName: String!
+  email: String!
+  run: String!
+  address: String!
+  orders: [OrderSummaryType!]!
+  totalOrders: Int!
+  nextOffset: Int
+  warnings: [String!]!
+}
+
+type OrderItemEnrichedType {
+  productId: Int!
+  productName: String!
+  quantity: Int!
+  unitPrice: Int!
+  category: String!
+  image: String!
+}
+
+type OrderSummaryType {
+  id: Int!
+  status: String!
+  total: Int!
+  shippingAddress: String!
+  cancelReason: String
+  clientEmail: String!
+  items: [OrderItemEnrichedType!]!
+}
+
+type Query {
+  miPanelPedidos(limit: Int! = 10, offset: Int! = 0): ClientDashboardType!
+}

@@ -1,0 +1,14 @@
+.runtime/
+.test-runs/
+.venv/
+__pycache__/
+.pytest_cache/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.pem
+*.log
+.env
+evidencias/
+/vault.exe

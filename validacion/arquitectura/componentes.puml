@@ -1,0 +1,38 @@
+@startuml
+title Componentes de EME Studios
+component "Tienda responsiva" as UI
+component "API Gateway" as GW
+component "Auth Service" as AU
+component "GraphQL Gateway" as GQ
+component Inventory as I
+component Orders as O
+component Clients as C
+component Payments as P
+component "Proveedor simulado" as S
+database "Vault (KV)" as V
+database "SQLite de Inventory" as IDB
+database "SQLite de Orders" as ODB
+database "SQLite de Clients" as CDB
+database "SQLite de Payments" as PDB
+database "SQLite de Auth" as ADB
+UI --> GW : HTTPS REST / GraphQL
+GW --> AU : sesión / secretos autorizados
+AU --> V : HTTPS; política de lectura
+AU --> C : verificación de cuenta
+AU --> ADB
+GW --> GQ
+GW --> I
+GW --> O
+GW --> C
+GW --> P
+GQ --> O : historial propio
+GQ --> C : perfil propio
+GQ --> I : enriquecimiento por lote
+O --> I : reserva / liberación
+P --> O : confirmación de pago / reembolso
+P --> S : autorización de pago de prueba
+O --> ODB
+I --> IDB
+C --> CDB
+P --> PDB
+@enduml

@@ -1,0 +1,12 @@
+**
+!requirements.txt
+!backend/
+!backend/*.py
+!index.html
+!style.css
+!config.js
+!funciones.js
+!componente.js
+!imagenes/
+!imagenes/**
+!frontend.conf

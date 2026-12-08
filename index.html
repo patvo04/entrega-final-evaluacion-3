@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eme Studios - Venta Online</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="header-root"></div>
+    
+    <main id="app-root"></main>
+
+    <div id="footer-root"></div>
+
+
+    <div class="cart-overlay" id="cartOverlay" onclick="cerrarCarrito()"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 20px; margin-bottom: 20px;">
+            <span>Carrito (<span id="cart-count">0</span>)</span>
+            <span onclick="cerrarCarrito()" style="cursor: pointer; font-size: 16px;">✕</span>
+        </div>
+        
+        <div style="background: #f5f5f5; padding: 12px; text-align: center; font-size: 13px; border-radius: 4px; margin-bottom: 20px;">
+            <b>Envío gratis</b> en los pedidos desde $140.000
+        </div>
+
+
+        <div id="cart-empty-state">
+            <div style="text-align: center; margin-bottom: 30px;">
+                <p style="margin-bottom: 5px;">Tu carrito está vacío</p>
+                <p style="color: #666; font-size: 14px;">¿No sabes por dónde empezar?</p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <button class="cart-btn-outline" onclick="cerrarCarrito()">BEST SELLERS</button>
+                <button class="cart-btn-outline" onclick="cerrarCarrito()">NOVEDADES</button>
+                <button class="cart-btn-outline" onclick="cerrarCarrito()">CAMISETAS</button>
+                <button class="cart-btn-outline" onclick="cerrarCarrito()">PANTALONES</button>
+            </div>
+        </div>
+
+
+        <div id="cart-items-container" style="margin-top: 10px; max-height: 340px; overflow-y: auto;"></div>
+
+
+        <div id="cart-checkout-footer" style="display: none; margin-top: 20px; border-top: 1px solid #ddd; padding-top: 15px;">
+            <div style="display: flex; justify-content: space-between; font-weight: bold; margin-bottom: 12px;">
+                <span>Total estimado:</span>
+                <span id="cart-total">$0</span>
+            </div>
+            <button onclick="confirmarCompra()" style="width: 100%; padding: 12px; background: #111; color: #fff; border: none; font-weight: bold; cursor: pointer;">
+                CONFIRMAR Y PAGAR (PRUEBA)
+            </button>
+        </div>
+    </div>
+
+
+    <div class="cart-overlay" id="wishlistOverlay" onclick="cerrarListaDeseos()"></div>
+    <div class="cart-drawer" id="wishlistDrawer">
+        <div style="display: flex; justify-content: space-between; align-items: center; font-weight: bold; font-size: 18px; margin-bottom: 20px;">
+            <span>Lista de deseos</span>
+            <span onclick="cerrarListaDeseos()" style="cursor: pointer; font-size: 18px; padding: 5px;">✕</span>
+        </div>
+
+        <div id="wishlist-items" style="margin: 25px 0; color: #333;">
+            <p style="font-weight: bold; font-size: 13px; margin-bottom: 12px; letter-spacing: 0.5px;">NO TIENES NINGÚN ARTÍCULO.</p>
+            <p style="color: #666; font-size: 12px; line-height: 1.5; padding: 0 20px;">GUARDA TUS FAVORITOS Y COMPÁRTELOS CON QUIEN QUIERAS.</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: auto; margin-bottom: 20px;">
+            <button class="cart-btn-outline" onclick="cerrarListaDeseos()">BEST SELLERS</button>
+            <button class="cart-btn-outline" onclick="cerrarListaDeseos()">NOVEDADES</button>
+            <button class="cart-btn-outline" onclick="cerrarListaDeseos()">CAMISETAS</button>
+            <button class="cart-btn-outline" onclick="cerrarListaDeseos()">JERSÉIS</button>
+            <button class="cart-btn-outline" onclick="cerrarListaDeseos()">PANTALONES</button>
+            <button class="cart-btn-outline" onclick="cerrarListaDeseos()">OUTWEAR</button>
+        </div>
+    </div>
+
+
+    <script src="componente.js"></script>
+    <script src="config.js"></script>
+    <script src="funciones.js"></script>
+</body>
+</html>

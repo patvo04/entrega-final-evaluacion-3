@@ -1,0 +1,8 @@
+fastapi==0.141.1
+uvicorn==0.54.0
+httpx==0.28.1
+pydantic==2.13.5
+strawberry-graphql==0.341.2
+graphql-core==3.3.2
+cryptography==50.0.2
+pytest==9.2.0
